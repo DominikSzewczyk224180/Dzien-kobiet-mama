@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dla Mamy — Dzień Kobiet 💐</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #e8748a;
+      --blush:   #f4a7b9;
+      --cream:   #fff8f2;
+      --gold:    #c9933a;
+      --sage:    #8aad7a;
+      --deep:    #6b2d4e;
+      --light:   #fde9ef;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--cream);
+      overflow-x: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--deep);
+    }
+
+    /* ── background petal rain canvas ── */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── main layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── header ── */
+    .date-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      color: var(--deep);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    /* ── divider ── */
+    .divider {
+      margin: 32px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s forwards;
+    }
+    .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--blush), transparent); max-width: 120px; }
+    .divider-flower { font-size: 1.6rem; }
+
+    /* ── wishes card ── */
+    .card {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(232,116,138,0.25);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 52px) clamp(28px, 6vw, 64px);
+      max-width: 680px;
+      width: 100%;
+      box-shadow:
+        0 4px 32px rgba(107,45,78,0.08),
+        0 1px 4px rgba(107,45,78,0.05);
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .wish {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(232,116,138,0.12);
+      opacity: 0;
+    }
+    .wish:last-child { border-bottom: none; }
+
+    .wish-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+      filter: drop-shadow(0 2px 4px rgba(232,116,138,0.3));
+    }
+
+    .wish-text {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.7;
+      color: var(--deep);
+    }
+
+    .wish-text strong {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--rose);
+      font-size: 1.05em;
+    }
+
+    /* ── signature ── */
+    .signature {
+      margin-top: 40px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.9s 2.4s forwards;
+    }
+    .signature p {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
+      line-height: 1.8;
+    }
+    .signature .names {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep);
+      margin-top: 6px;
+    }
+
+    /* ── heart burst ── */
+    .hearts {
+      margin-top: 28px;
+      font-size: 1.4rem;
+      letter-spacing: 0.2em;
+      opacity: 0;
+      animation: pulse 0.9s 2.8s forwards;
+    }
+
+    /* ── keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%   { opacity: 0; transform: scale(0.6); }
+      60%  { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* wishes staggered */
+    .wish:nth-child(1) { animation: fadeUp 0.7s 1.5s forwards; }
+    .wish:nth-child(2) { animation: fadeUp 0.7s 1.7s forwards; }
+    .wish:nth-child(3) { animation: fadeUp 0.7s 1.9s forwards; }
+    .wish:nth-child(4) { animation: fadeUp 0.7s 2.0s forwards; }
+    .wish:nth-child(5) { animation: fadeUp 0.7s 2.1s forwards; }
+    .wish:nth-child(6) { animation: fadeUp 0.7s 2.2s forwards; }
+    .wish:nth-child(7) { animation: fadeUp 0.7s 2.3s forwards; }
+
+    /* ── responsive ── */
+    @media (max-width: 480px) {
+      .card { border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="page">
+  <p class="date-tag">8 marca — Dzień Kobiet</p>
+  <h1>Dla <em>Moniki</em> 💐</h1>
+  <p class="subtitle">Z całego serca — od Dominika, Radka i Adama</p>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-flower">🌸</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="wish">
+      <span class="wish-icon">🌺</span>
+      <p class="wish-text"><strong>Spełnienia marzeń</strong> — niech każdy dzień przynosi Ci radość z pracy, którą wykonujesz z taką pasją i sercem.</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">🍀</span>
+      <p class="wish-text"><strong>Jak najmniej kłopotów</strong> — niech szkoła daje Ci siłę, a uczniowie jak najrzadziej spędzają Ci sen z powiek.</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">😊</span>
+      <p class="wish-text"><strong>Pociechy z nas</strong> — obiecujemy, że robimy wszystko, żebyś była z nas dumna. Kochamy Cię ogromnie!</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">❤️</span>
+      <p class="wish-text"><strong>Radości i miłości</strong> — niech każdy poranek zaczyna się uśmiechem i niech otaczają Cię ludzie, którym naprawdę na Tobie zależy.</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">✈️</span>
+      <p class="wish-text"><strong>Super wyjazdów i podróży</strong> — nowych miejsc, nieznanych smaków i wspomnień, o których będziesz opowiadać latami.</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">🎓</span>
+      <p class="wish-text"><strong>Powodzenia na studiach</strong> — żeby nauka szła jak z płatka i żebyś świętowała każdy sukces.</p>
+    </div>
+    <div class="wish">
+      <span class="wish-icon">🌟</span>
+      <p class="wish-text"><strong>Wiary w siebie</strong> — jesteś niesamowitą kobietą i zasługujesz na wszystko, co najlepsze. Niech to wiedza nigdy Cię nie opuszcza.</p>
+    </div>
+  </div>
+
+  <div class="signature">
+    <p>Kochamy Cię bardziej niż słowa potrafią wyrazić.</p>
+    <div class="names">Dominik, Radek & Adam 🌹</div>
+  </div>
+
+  <div class="hearts">🌸 💕 🌺 💕 🌸</div>
+</div>
+
+<script>
+  // ── Floating petal animation ──
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const EMOJIS = ['🌸','🌺','🌼','🌷','💐','🌹','💮','🍀','✨','💕'];
+  const PETALS = [];
+  const COUNT  = 38;
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Petal {
+    constructor(delayed) {
+      this.reset(delayed);
+    }
+    reset(delayed) {
+      this.x     = Math.random() * canvas.width;
+      this.y     = delayed ? -60 - Math.random() * canvas.height : Math.random() * canvas.height;
+      this.size  = 18 + Math.random() * 22;
+      this.speed = 0.5 + Math.random() * 1.1;
+      this.drift = (Math.random() - 0.5) * 0.8;
+      this.spin  = (Math.random() - 0.5) * 0.04;
+      this.angle = Math.random() * Math.PI * 2;
+      this.sway  = Math.random() * Math.PI * 2;
+      this.swaySpeed = 0.012 + Math.random() * 0.018;
+      this.emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      this.alpha = 0.55 + Math.random() * 0.45;
+    }
+    update() {
+      this.y     += this.speed;
+      this.sway  += this.swaySpeed;
+      this.x     += Math.sin(this.sway) * 0.9 + this.drift;
+      this.angle += this.spin;
+      if (this.y > canvas.height + 80) this.reset(true);
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.font = `${this.size}px serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(this.emoji, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    PETALS.push(new Petal(false));
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    PETALS.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
